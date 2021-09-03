@@ -4,10 +4,10 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 - [[Docker dev environments]]
 - [[Dev environment tips]]
-- [[Database migrations]]
-- [[Lithops setup]]
 
-## HowTo:
+## How To:
 
 - [[Add new molecular database]]
 - [[Production release process]]
+- [[Database migrations]]
+- [[Lithops setup]]

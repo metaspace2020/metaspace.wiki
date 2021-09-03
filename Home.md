@@ -2,8 +2,10 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 ## Development environment setup
 
-- [[Docker Dev Environments]]
-- [[Dev Environment Tips]]
+- [[Docker dev environments]]
+- [[Dev environment tips]]
+- [[Database migrations]]
+- [[Lithops setup]]
 
 ## HowTo:
 

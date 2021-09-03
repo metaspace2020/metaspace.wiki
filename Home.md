@@ -10,4 +10,4 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 - [[Add new molecular database]]
 - [[Production release process]]
 - [[Database migrations]]
-- [[Lithops setup]]
+- [[Lithops cloud infrastructure setup]]

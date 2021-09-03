@@ -2,8 +2,9 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 ## Development environment setup
 
-- [[Docker Dev Environments|Docker Dev Environments]]
+- [[Docker Dev Environments]]
+- [[Dev Environment Tips]]
 
 ## HowTo:
 
-- [[Add new molecular DB|Add new molecular database]]
+- [[Add new molecular database]]

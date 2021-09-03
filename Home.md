@@ -8,6 +8,7 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 ## How To:
 
 - [[Add new molecular database]]
-- [[Production release process]]
+- [[Release a new version to production]]
+- [[Provision or deploy a server with Ansible]]
 - [[Database migrations]]
 - [[Lithops cloud infrastructure setup]]

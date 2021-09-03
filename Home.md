@@ -10,3 +10,4 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 ## HowTo:
 
 - [[Add new molecular database]]
+- [[Production release process]]

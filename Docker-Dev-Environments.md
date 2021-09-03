@@ -11,9 +11,14 @@ configuration, and easily guessable passwords are used and stored in plain text.
 
 ## Usage
 
+
+### Security
+
+By default Docker opens all container ports to the public, <b>which is a huge security issue</b> because Postgres, etc. have hard-coded passwords in this docker config. It's recommended to [[set up a firewall|Dev Environment Tricks#firewall]] before creating your dev environment to avoid exposing these ports.
+
 ### Install Docker
 
-```
+```bash
 sudo apt-get install docker-compose git
 sudo snap install docker
 ```
@@ -47,9 +52,9 @@ restarted for code changes to take effect.
 
 ### Recommended bash aliases
 
-Add these to your `~/.bashrc` or `~/.bash_profile`:
+Add these to your `~/.bashrc` or `~/.bash_profile` (assuming you're using bash):
 
-```
+```bash
 export DOCKER_DEV_ROOT=~/dev/metaspace/docker # Change this to your checkout directory
 dc() {
     local status=1
@@ -64,6 +69,11 @@ dcr() {
 alias dclogs="dc logs -f --tail 0 api webapp graphql annotate-daemon update-daemon lithops-daemon off-sample"
 alias dcstart="dc up -d ; dclogs"
 alias dcstop="dc kill"
+```
+
+Then force your shell to reload this file with:
+```bash
+exec bash
 ```
 
 * This adds `dc` as a shortcut to run Docker Compose in the METASPACE docker directory from anywhere
@@ -122,3 +132,12 @@ mounting the files directly.
 
 There's no cross-platform way to do the /etc/timezone mounts,
 but they're optional and can just be commented out on non-Linux systems.
+
+### Bcrypt binary incompatibilities / fixing random segfaults in graphql
+
+The graphql container is based on "alpine" images, which use musl instead of glibc to minimize the image size. This causes incompatibility with binary dependencies (mainly bcrypt). There's currently no easy way to have bcrypt work both inside and outside the docker container with the same installation, so fixing one will break the other. In normal development it's easy to avoid calling bcrypt at all (thus preventing crashes) by using Google-based authentication in METASPACE.
+
+To fix bcrypt for your host environment (and break it for the docker environment), run `npm rebuild bcrypt --update-binary` in the `/metaspace/graphql` directory
+
+To fix bcrypt for the docker environment (and break it for your host environment), run `dc exec graphql npm rebuild bcrypt --update-binary` (needs the above `dc` shell alias installed).
+

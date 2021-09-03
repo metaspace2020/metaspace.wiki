@@ -5,10 +5,10 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 - [[Docker dev environments]]
 - [[Dev environment tips]]
 
-## How To:
+## How To...
 
 - [[Add new molecular database]]
-- [[Release a new version to production]]
-- [[Provision or deploy a server with Ansible]]
-- [[Database migrations]]
-- [[Lithops cloud infrastructure setup]]
+- [[Add SQL database migrations|SQL migrations]]
+- [[Release a new version to production|Production release process]]
+- [[Provision a server or deploy with Ansible|Ansible server provisioning and deployment]]
+- [[Set up Lithops cloud infrastructure|Lithops cloud infrastructure setup]]

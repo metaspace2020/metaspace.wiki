@@ -14,7 +14,7 @@ configuration, and easily guessable passwords are used and stored in plain text.
 
 ### Security
 
-By default Docker opens all container ports to the public, <b>which is a huge security issue</b> because Postgres, etc. have hard-coded passwords in this docker config. It's recommended to [[set up a firewall|Dev Environment Tricks#firewall]] before creating your dev environment to avoid exposing these ports.
+By default Docker opens all container ports to the public, <b>which is a huge security issue</b> because Postgres, etc. have hard-coded passwords in this docker config. It's recommended to [[set up a firewall|Dev environment tips#firewall]] before creating your dev environment to avoid exposing these ports.
 
 ### Install Docker
 

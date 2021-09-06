@@ -1,5 +1,9 @@
 Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for METASPACE development.
 
+## End-user documentation
+
+- [[CSV annotations export]]
+
 ## Development environment setup
 
 - [[Docker dev environments]]

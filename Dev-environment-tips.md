@@ -51,3 +51,38 @@ In Settings -> Tools -> File Watchers create a new watcher with these details:
 * * [ ] Create output file from stdout
 * Show console: `On error`
 
+#### Set up DataGrip to connect to the production databases
+
+<!-- WARNING: This is section lies on the border of what can be publicly shared without security problems. 
+At the time of writing, this section doesn't include any information that isn't already visible 
+via the Ansible deployment scripts' defaults. Future edits should make sure to not add anything
+that isn't safe to share publicly. If you need to include private information (passwords, etc.),
+move it to a private Google Doc. -->
+
+This requires you to have SSH access to the desired server. Our servers are configured to block external
+access to most ports, including the postgres port. However, DataGrip can be configured to first SSH to 
+a proxy server (in this case the same server as the target) before connecting to the target server.
+
+To do this, create a PostgreSQL data source with these values:
+
+* **Host:** `localhost`
+* **Port:** `5432`
+* **Authentication:** User & Password
+* **User** and **Password:** (The easiest way to get these is just SSH in to the server and grab them from `/opt/dev/metaspace/metaspace/engine/conf/config.json`. They can also be found in the Ansible Vault files)
+* **Database:** `sm` (by default)
+
+Then go to the **SSH/SSL** page, enable **Use SSH tunnel**, click the **...** button and create a new SSH configuration with these values:
+
+**Host:** (target server e.g. `metaspace2020.eu`)
+**Port:** `22`
+**User name:** `ubuntu`
+**Local port:** (leave blank so that it says `<dynamic>`)
+**Authentication type:** Key pair OpenSSH or PuTTY
+**Private key file:** (Select your key file)
+
+**Test Connection** should now work. Note that you will need to set up a separate SSH configuration for each server you wish to connect to.
+
+Additionally, for connections to production, it's a good idea to create two connections - one read-only (can be set on the **Options** tab) and one not read-only. This way you can use the read-only connection by default without having to worry about breaking anything, and only use the non-read-only connection when you're ready to make a modification.
+
+
+

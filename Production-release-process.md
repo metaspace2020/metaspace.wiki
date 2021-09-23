@@ -75,8 +75,9 @@ Create and push a tag with the new version, e.g.
 ```bash
 git switch release
 git tag 1.7.6 -m '
-> [Task] Task name #921
-> [Bug] Bug name #922
+> Release notes:
+>   [Task] Task name #921
+>   [Bug] Bug name #922
 '
 git push origin 1.7.6
 ```

@@ -143,6 +143,26 @@ job.pipe.prepare_moldb(use_cache=False)
 ```
 
 
+### Viewing local variable state
+
+For situations where debugging doesn't work (e.g. PyCharm's debugger doesn't work when you use `%autoreload`), you can still get access to the values of function-local variables by assigning them into variables in the `__main__` namespace, e.g.
+
+```python
+# In foo.py:
+def function_with_local_variables():
+    mzs, ints = isocalc_wrapper._centroids_uncached(formula)
+    __import__('__main__').mzs = mzs  # This 
+    __import__('__main__').ints = ints
+
+# In the IPython REPL:
+from foo import function_with_local_variables
+function_with_local_variables()
+
+print(mzs, ints)
+```
+
+This also works when using `debug_run_locally=True` with Lithops, but it doesn't work with Lithops' in localhost mode as that uses multiprocessing to execute the invocations in separate processes.
+
 ### Viewing Object Storage data locally
 
 For temporary CloudObjects, the hard part is usually finding where the object is stored - you may have to log its 

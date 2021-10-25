@@ -51,7 +51,7 @@ METASPACE team members can use `eu-de`/Frankfurt for all services.
 9. (Optional) [Set up a VPC](https://cloud.ibm.com/vpc-ext/provision/vs)
     * VPC instances aren't used much in development, so it may be best to just skip this step and share the existing instance. 
     * **Operating system:** Ubuntu 20.04
-    * **Profile:** Balanced 128GB RAM (mx2-16x-128)
+    * **Profile:** Memory 128GB RAM (mx2-16x-128)
     * **Name:** metaspace-ENV-vpc-128
     * **Resource Group:** metaspace-env-ENV
     * **Networking:** - metaspace-prod/dev-shared

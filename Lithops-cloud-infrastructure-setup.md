@@ -50,9 +50,12 @@ METASPACE team members can use `eu-de`/Frankfurt for all services.
     * Once created, open "Namespace settings" and copy the Name and GUID to `lithops.ibm_cf` in the sm-engine `config.json`
 9. (Optional) [Set up a VPC](https://cloud.ibm.com/vpc-ext/provision/vs)
     * VPC instances aren't used much in development, so it may be best to just skip this step and share the existing instance. 
-    * **Operating system:** Ubuntu
-    * **Profile:** Balanced 128GB RAM
-    * **SSH Key:** Upload your own SSH public key
+    * **Operating system:** Ubuntu 20.04
+    * **Profile:** Balanced 128GB RAM (mx2-16x-128)
+    * **Name:** metaspace-ENV-vpc-128
+    * **Resource Group:** metaspace-env-ENV
+    * **Networking:** - metaspace-prod/dev-shared
+    * **SSH Key:** Select your own SSH public key
     * After creation, go into the instance details and add a Floating IP address
 10. Configure your connection to the VPC
     * (If step 8 was skipped) Ask someone to append your SSH public key to:

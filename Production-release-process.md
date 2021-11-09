@@ -161,7 +161,7 @@ Prerequisite environment setup:
 ```bash
 ssh ubuntu@metaspace2020.eu             # Connect to the server
 cd /opt/dev/metaspace/metaspace/engine    
-source activate sm                      # Activate the sm Python environment
+source activate sm38                      # Activate the sm Python environment
 # This will probably warn about "/usr/local/bin/deactivate". Ignore it.
 ```
 ### Managing the indexes

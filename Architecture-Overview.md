@@ -71,7 +71,7 @@ Additionally, cluster-auto-start-daemon and annotate-daemon use the `cluster-bus
 
 Called "sm-graphql" so that it's not confused with GraphQL (the protocol). "SM" stands for Spatial Metabolomics - the early codename for METASPACE.
 
-sm-graphql handles all interaction with the browser (except for serving static content). This is intentional - it allows all authentication/authorization to be handled in one place. **Server requests that can be handled entirely in Python should still call through sm-graphql** - this keeps the API surface area small and makes it easier to validate security.
+sm-graphql handles all interaction with the browser (except for serving static content). This is intentional - all authentication/authorization is handled in one place. **Server requests that can be handled entirely in Python should still call through sm-graphql** - this keeps the API surface area small and makes it easier to validate security.
 
 See [[GraphQL Architecture]]
 

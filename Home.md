@@ -9,6 +9,13 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 - [[Docker dev environments]]
 - [[Dev environment tips]]
 
+## Architecture
+
+- [[Overview|Architecture Overview]]
+- [[Data Storage|Data Architecture]]
+- [[GraphQL|GraphQL Architecture]]
+- [[Engine|Engine Architecture]]
+
 ## How To...
 
 - [[Add new molecular database]]

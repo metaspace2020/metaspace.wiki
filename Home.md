@@ -15,6 +15,7 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 - [[Data Storage|Data Architecture]]
 - [[GraphQL|GraphQL Architecture]]
 - [[Engine|Engine Architecture]]
+- [[Other Projects|Misc Architecture]]
 
 ## How To...
 

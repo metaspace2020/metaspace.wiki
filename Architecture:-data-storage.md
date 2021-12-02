@@ -51,5 +51,10 @@ I really can't give any other development tips - every time I've worked with Ela
 
 ## S3
 
+The [AWS CLI](https://aws.amazon.com/cli/) is much easier to use than the web interface. Once set up you can do e.g. `aws s3 ls s3://sm-engine-upload | less` to view a bucket, or just `aws s3 ls` to list buckets.
+
+
+
+
 ## IBM COS
 

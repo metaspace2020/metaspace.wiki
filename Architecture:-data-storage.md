@@ -46,7 +46,8 @@ I really can't give any other development tips - every time I've worked with Ela
 * `/var/www/mol-images` - Molecular database molecule images (served through nginx)
 * `/var/www/webapp` - Compiled webapp (served through nginx)
 * `/var/www/webapp/old_ver` - Previous compiled version of webapp (also served through nginx, allowing the website to still work even if people don't refresh for a while after a deployment)
-* `/
+* `/opt/dev/metaspace/metaspace/graphql/health.json` - When there is a maintenance message or read-only mode is active, graphql will use this file to persist the status even if the process is restarted. This file is usually removed automatically during Ansible deployment.
+* `/opt/data/metaspace/public/raw_optical_images/` - Contains raw user-uploaded optical images. After these are submitted, sm-api also makes several lower-resolution copies that are stored in S3.
 
 ## S3
 

@@ -43,6 +43,11 @@ I really can't give any other development tips - every time I've worked with Ela
 
 ## Web Server Filesystem
 
+* `/var/www/mol-images` - Molecular database molecule images (served through nginx)
+* `/var/www/webapp` - Compiled webapp (served through nginx)
+* `/var/www/webapp/old_ver` - Previous compiled version of webapp (also served through nginx, allowing the website to still work even if people don't refresh for a while after a deployment)
+* `/
+
 ## S3
 
 ## IBM COS

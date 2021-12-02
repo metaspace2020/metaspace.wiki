@@ -11,11 +11,11 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 ## Architecture
 
-- [[Overview|Architecture Overview]]
-- [[Data Storage|Data Architecture]]
-- [[GraphQL|GraphQL Architecture]]
-- [[Engine|Engine Architecture]]
-- [[Other Projects|Misc Architecture]]
+- [[Overview|Architecture: overview]]
+- [[Data Storage|Architecture: data storage]]
+- [[GraphQL|Architecture: sm-graphql]]
+- [[Engine|Architecture: engine]]
+- [[Other Projects|Architecture: smaller projects]]
 
 ## How To...
 

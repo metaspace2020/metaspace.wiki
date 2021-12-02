@@ -1,7 +1,3 @@
-## Ansible
-
-
-
 ## Python Client
 
 To publish a new version, increment the version number in `setup.py` and use the [GitHub Action](https://github.com/metaspace2020/metaspace/actions/workflows/pythonpublish.yml) to publish it to PyPI. It's possible to publish a new version from a branch.
@@ -16,6 +12,12 @@ There are [test files for manual tests](https://github.com/metaspace2020/metaspa
 host=http://localhost:8888  # Update this if you use a different port
 api_key=AAAAAAAAAAAA  # Generate a real API key from http://localhost:8888/user/me
 ```
+
+## Ansible
+
+See [[the docs|Ansible-server-provisioning-and-deployment]]
+
+We use a specific version of Ansible (2.8.6) because a lot of things break if it's updated. It's probably not worth trying to update it.
 
 ## Lachlan Stuart's msi_recal recalibration/alignment tool
 
@@ -37,7 +39,7 @@ https://github.com/alexandrovteam/recalibration
 
 https://github.com/alexandrovteam/pyimzML/
 
-There are [pytest tests](https://github.com/alexandrovteam/pyimzML/tree/master/tests) but they're not hooked up to CI.
+There are [pytest tests](https://github.com/alexandrovteam/pyimzML/tree/master/tests).
 
 **Remember to update the `CHANGELOG.md`!** Many external users depend on this library.
 

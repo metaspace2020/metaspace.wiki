@@ -45,6 +45,8 @@ There are [pytest tests](https://github.com/alexandrovteam/pyimzML/tree/master/t
 
 New versions should be published by bumping the version number in `pyimzml/__init__.py` and manually running the [GitHub Actions workflow](https://github.com/alexandrovteam/pyimzML/actions/workflows/pythonpublish.yml).
 
+Documentation is hosted at [ReadTheDocs](https://pyimzml.readthedocs.io/en/latest/?badge=latest). It should update automatically when `master` is updated.
+
 ## (c)pyMSpec, (c)pyImagingMSpec
 
 https://github.com/alexandrovteam/

@@ -13,7 +13,7 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 - [[Overview|Architecture: overview]]
 - [[Data Storage|Architecture: data storage]]
-- [[GraphQL|Architecture: sm-graphql]]
+- [[GraphQL|Architecture: graphql]]
 - [[Engine|Architecture: engine]]
 - [[Other Projects|Architecture: other projects]]
 

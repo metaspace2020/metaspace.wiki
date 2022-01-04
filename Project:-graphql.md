@@ -17,7 +17,7 @@ There are 2 options:
 1. Make sure port 9229 is open for the graphql container. Add it to `docker-compose.custom.yml` and delete+rebuild the container if needed.
 2. Update the `docker/sm-graphql/docker-entrypoint.sh` file so that the last line contains `--inspect=9229` before `server.js`  e.g.
     ```
-    exec yarn exec ts-node-dev -- --respawn --inspect=9229 server.js
+    exec yarn exec ts-node-dev -- --respawn --inspect=0.0.0.0:9229 server.js
     ```
     `--inspect-brk=9229` can also be used if you want it to hit a breakpoint on the first line of code.
 3. Start the graphql container and check its output logs. You should see something like this:
@@ -29,7 +29,8 @@ There are 2 options:
     graphql_1          | Done in 0.45s.
     graphql_1          | 2022-01-04 16:49:13,180 - info: Cron job started
     ```
-4. The `ws://...` link can then be opened in Chrome (via the `chrome://inspect` page), VS Code or WebStorm
+4. Open `chrome://inspect` in Chrome. The target should be listed under "Remote target". If not, enable "Discover network targets" and add the 0.0.0.0:9229 target. Click "Inspect" under the target
+5. Other debuggers can also be used (VS Code, WebStorm) per the instructions at https://nodejs.org/en/docs/inspector
 
 ### Running outside of Docker (Hard)
 

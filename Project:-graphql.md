@@ -30,7 +30,13 @@ There are 2 options:
     graphql_1          | 2022-01-04 16:49:13,180 - info: Cron job started
     ```
 4. Open `chrome://inspect` in Chrome. The target should be listed under "Remote target". If not, enable "Discover network targets" and add the 0.0.0.0:9229 target. Click "Inspect" under the target
+    a. The "Sources" tab is the main tab for debugging. 
+    b. You may need to add the source code root as a Workspace to make it browsable. 
+    c. If you just want to set a single breakpoint, you can just search for the code (Ctrl+Shift+F) without needing to set up the Workspace.
+    d. 
 5. Other debuggers can also be used (VS Code, WebStorm) per the instructions at https://nodejs.org/en/docs/inspector
+
+It's possible to create a breakpoint in code by running the `debugger;` statement. 
 
 ### Running outside of Docker (Hard)
 

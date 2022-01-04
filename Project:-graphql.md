@@ -15,15 +15,15 @@ There are 2 options:
 ### Debug node inside Docker with Chrome/Chromium Inspector (Easy)
 
 1. Make sure port 9229 is open for the graphql container. Add it to `docker-compose.custom.yml` and delete+rebuild the container if needed.
-2. Update the `docker/sm-graphql/docker-entrypoint.sh` file so that the last line contains `--inspect=9229` before `server.js`  e.g.
+2. Update the `docker/sm-graphql/docker-entrypoint.sh` file so that the last line contains `--inspect=0.0.0.0:9229` before `server.js`  e.g.
     ```
     exec yarn exec ts-node-dev -- --respawn --inspect=0.0.0.0:9229 server.js
     ```
-    `--inspect-brk=9229` can also be used if you want it to hit a breakpoint on the first line of code.
+    `--inspect-brk=0.0.0.0:9229` can also be used if you want it to hit a breakpoint on the first line of code.
 3. Start the graphql container and check its output logs. You should see something like this:
     ```
     graphql_1          | [INFO] 16:49:00 ts-node-dev ver. 1.1.8 (using ts-node ver. 9.1.1, typescript ver. 3.9.2)
-    graphql_1          | Debugger listening on ws://127.0.0.1:9229/5f849df1-a0fb-4c70-8790-0123456789ab
+    graphql_1          | Debugger listening on ws://0.0.0.0:9229/5f849df1-a0fb-4c70-8790-0123456789ab
     graphql_1          | For help, see: https://nodejs.org/en/docs/inspector
     graphql_1          | Done generating binding
     graphql_1          | Done in 0.45s.

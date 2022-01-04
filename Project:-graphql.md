@@ -33,10 +33,14 @@ There are 2 options:
     a. The "Sources" tab is the main tab for debugging. 
     b. You may need to add the source code root as a Workspace to make it browsable. 
     c. If you just want to set a single breakpoint, you can just search for the code (Ctrl+Shift+F) without needing to set up the Workspace.
-    d. 
 5. Other debuggers can also be used (VS Code, WebStorm) per the instructions at https://nodejs.org/en/docs/inspector
 
-It's possible to create a breakpoint in code by running the `debugger;` statement. 
+It's possible to force a breakpoint in code with the `debugger` statement, e.g.:
+```js
+if (someCondition) {
+    debugger
+}
+```
 
 ### Running outside of Docker (Hard)
 

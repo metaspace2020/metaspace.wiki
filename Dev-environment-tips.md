@@ -84,5 +84,20 @@ Then go to the **SSH/SSL** page, enable **Use SSH tunnel**, click the **...** bu
 
 Additionally, for connections to production, it's a good idea to create two connections - one read-only (can be set on the **Options** tab) and one not read-only. This way you can use the read-only connection by default without having to worry about breaking anything, and only use the non-read-only connection when you're ready to make a modification.
 
+## Add docker container names to your hosts file
 
+This allows you to run code both inside and outside Docker with the same config files by creating DNS mappings for the named Docker containers.
 
+Add the following to your `/etc/hosts`:
+
+```
+0.0.0.0         nginx
+0.0.0.0         redis
+0.0.0.0         elasticsearch
+0.0.0.0         postgres
+0.0.0.0         rabbitmq
+0.0.0.0         api
+0.0.0.0         graphql
+0.0.0.0         off-sample
+0.0.0.0         storage
+```

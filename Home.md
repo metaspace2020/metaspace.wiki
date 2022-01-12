@@ -11,7 +11,7 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 - [[Engine|project: engine]]
 - [[Webapp|project: webapp]]
 
-## Architecture / Development notes
+## Architecture & development notes
 
 - [[Overview|Architecture: overview]]
 - [[Data Storage|Architecture: data storage]]

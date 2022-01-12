@@ -4,18 +4,21 @@ Welcome to the METASPACE wiki! This wiki mainly focuses on documentation for MET
 
 - [[CSV annotations export]]
 
-## Development environment setup
+## Environment setup & project READMEs
 
 - [[Docker dev environments]]
-- [[Dev environment tips]]
+- [[GraphQL|project: graphql]]
+- [[Engine|project: engine]]
+- [[Webapp|project: webapp]]
 
-## Architecture
+## Architecture / Development notes
 
 - [[Overview|Architecture: overview]]
 - [[Data Storage|Architecture: data storage]]
 - [[GraphQL|Architecture: graphql]]
 - [[Engine|Architecture: engine]]
 - [[Other Projects|Architecture: other projects]]
+- [[Dev environment tips]]
 
 ## How To...
 

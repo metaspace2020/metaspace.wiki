@@ -84,15 +84,16 @@ query {
 }
 ```
 the Apollo GraphQL server performs these operations:
-* Call the `Query.currentUser` resolver (which returns a `UserModel` object). The GraphQL Schema defines the return value as `User`, so nested fields use `User` resolvers. 
-* Check for a `User.id` resolver - there is none, so the `id` raw value from `UserModel` is used instead
-* Check for a `User.email` resolver - it exists, so it's called with the `UserModel` object as the `source` parameter
-* Check for a `User.projects` resolver - it exists, so it's called with the `UserModel` object as the `source`. It returns an array of `UserProjectModel` objects. The GraphQL return type is `[UserProject]`, so it's handled as an array and the nested fields use `UserProject` resolvers
-* For each `UserProjectModel` object in `User.projects`' return value:
-    * Check for a `UserProject.role` resolver - it doesn't exist, so `role` from `UserProjectModel`
-    * Check for a `UserProject.project` resolver - it exists, so it's called with the `UserProjectModel` as the `source`. It returns a `ProjectModel` object, and the schema says the graphql return type is `Project`
-        * Check for a `Project.id` resolver - it doesn't exist, so the `id` field from the `ProjectModel` is used
-        * Check for a `Project.name` resolver - it doesn't exist, so the `name` field from the `ProjectModel` is used
+
+1. Call the `Query.currentUser` resolver (which returns a `UserModel` object). The GraphQL Schema defines the return value as `User`, so nested fields use `User` resolvers. 
+2. Check for a `User.id` resolver - there is none, so the `id` raw value from `UserModel` is used instead
+3. Check for a `User.email` resolver - it exists, so it's called with the `UserModel` object as the `source` parameter
+4. Check for a `User.projects` resolver - it exists, so it's called with the `UserModel` object as the `source`. It returns an array of `UserProjectModel` objects. The GraphQL return type is `[UserProject]`, so it's handled as an array and the nested fields use `UserProject` resolvers
+5. For each `UserProjectModel` object in `User.projects`' return value:
+    1. Check for a `UserProject.role` resolver - it doesn't exist, so `role` from `UserProjectModel`
+    2. Check for a `UserProject.project` resolver - it exists, so it's called with the `UserProjectModel` as the `source`. It returns a `ProjectModel` object, and the schema says the graphql return type is `Project`
+    3. Check for a `Project.id` resolver - it doesn't exist, so the `id` field from the `ProjectModel` is used
+    4. Check for a `Project.name` resolver - it doesn't exist, so the `name` field from the `ProjectModel` is used
     
 This approach allows API consumers (i.e. webapp and python-client) to specify exactly what data they need. Well-written GraphQL resolvers are extremely flexible and often don't need any server-side code changes as the client-side application evolves. 
 
@@ -113,16 +114,18 @@ const ProjectResolvers: FieldResolversFor<Project, ProjectSource> = {
 ```
 
 The `FieldResolversFor`<TBinding, TSource>` allows TypeScript to enforce that the contained functions are loosely compatible with the GraphQL schema.
-    * `TBinding` (`Project` from `binding.ts` in this case) is used to ensure the `args` and return type of each function matches the GraphQL schema
-    * `TSource` (`ProjectSource` in this case) is used for type-checking that all resolvers handle the "Source" (first argument) correctly
-* Each resolver function has 4 arguments:
-    * `source: TSource` (in this case `project: ProjectSource`) - this is the return value of the resolver for the parent GraphQL object. In this case, it comes from the return value of one of the `Query.project`, `Query.allProjects` or `User.projects` resolvers, depending on the GraphQL query.
+* `TBinding` (`Project` from `binding.ts` in this case) is used to ensure the `args` and return type of each function matches the GraphQL schema
+* `TSource` (`ProjectSource` in this case) is used for type-checking that all resolvers handle the "Source" (first argument) correctly
 
-The `hasPendingRequest` "resolver function" accepts up to 4 arguments:
-    * `source` (called `project` in this case) - see `TSource` explanation above
-    * `args` - arguments to this resolver. This only contains a value if the GraphQL schema includes arguments for this resolver. It's mostly used for Queries/Mutations, but some fields also use it e.g. `Annotation.colocalizationCoeff`. **NOTE:** `args` has the most problems with bad types generated in `bindings.ts` - e.g. `String` is translated to `string[]|string` and `ID` is translated to `string|number`. Often it's better to manually write type definitions for this argument. 
-    * `ctx` - the "Context" object for the current request. It's shared between all resolver calls in this request (allowing it to be used for caching), and includes useful stuff like the `entityManager` connection to the database, and the `user` details.
-    * `info` - almost never needed. It contains metadata about the whole GraphQL query, including which sub-fields will be resolved from the current resolver's returned object.
+
+The "resolver function" (`hasPendingRequest`) accepts up to 4 arguments:
+
+* `source` (called `project` in this case) - see `TSource` explanation above
+* `args` - arguments to this resolver. This only contains a value if the GraphQL schema includes arguments for this resolver. It's mostly used for Queries/Mutations, but some fields also use it e.g. `Annotation.colocalizationCoeff`. **NOTE:** `args` has the most problems with bad types generated in `bindings.ts` - e.g. `String` is translated to `string[]|string` and `ID` is translated to `string|number`. Often it's better to manually write type definitions for this argument. 
+* `ctx` - the "Context" object for the current request. It's shared between all resolver calls in this request (allowing it to be used for caching), and includes useful stuff like the `entityManager` connection to the database, and the `user` details.
+* `info` - almost never needed. It contains metadata about the whole GraphQL query, including which sub-fields will be resolved from the current resolver's returned object.
+
+
 
 ## Points of interest:
 
@@ -142,6 +145,8 @@ Webapp's tests also use compiled version of these schema files so that it can ru
 
 #### `metadataSchemas`
 
+The Dataset Upload page was originally planned to be much more dynamic, holding different fields of metadata for different dataset types, different projects, etc. A JSON schema was developed for configuring this form. We didn't need the dynamic configurability in the end, so the schema very rarely changes. However, many parts of the upload page are still dynamically built based on the JSON schema.
 
+These files are usually generated on container startup as part of the `deref-schema` script in `package.json`. You can rebuild them manually with `yarn run deref-schema`.
 
 

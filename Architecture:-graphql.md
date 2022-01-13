@@ -54,6 +54,20 @@ Not intended to be used continually, but for new users' convenience, clicking th
 
 ## Code Patterns
 
+### Bindings, Sources and Models
+
+It's common for one business entity to have multiple representations at the various interfaces. These follow a naming convention:
+```ts
+import { Dataset } from '../../../binding' // The "Binding" is the GraphQL schema type - no suffix is used
+import { DatasetSource } from '../../../bindingTypes' // The "Source" is the type returned by resolvers, which may have additional fields for internal use e.g. authentication data
+import { Dataset as DatasetModel } from '../model' // The "Model" is the TypeORM DB Entity class
+```
+
+### Scope roles
+
+When a parent resolver needs to share authentication data with one or more child resolvers, it's done through a "ScopeRole" field. E.g. only group members may see a user's email address, but the group member status is easiest to query when selecting the user. Resolvers like `Group.members` include a `scopeRole` field in their returned "source" object, which is eventually used in `User.email` to check if the email should be visible.
+
+
 ### GraphQL Resolvers
 
 GraphQL queries are executed hierarchically, e.g. for this query:
@@ -109,7 +123,6 @@ The `hasPendingRequest` "resolver function" accepts up to 4 arguments:
     * `args` - arguments to this resolver. This only contains a value if the GraphQL schema includes arguments for this resolver. It's mostly used for Queries/Mutations, but some fields also use it e.g. `Annotation.colocalizationCoeff`. **NOTE:** `args` has the most problems with bad types generated in `bindings.ts` - e.g. `String` is translated to `string[]|string` and `ID` is translated to `string|number`. Often it's better to manually write type definitions for this argument. 
     * `ctx` - the "Context" object for the current request. It's shared between all resolver calls in this request (allowing it to be used for caching), and includes useful stuff like the `entityManager` connection to the database, and the `user` details.
     * `info` - almost never needed. It contains metadata about the whole GraphQL query, including which sub-fields will be resolved from the current resolver's returned object.
-
 
 ## Points of interest:
 

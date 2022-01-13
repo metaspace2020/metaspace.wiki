@@ -141,3 +141,23 @@ To fix bcrypt for your host environment (and break it for the docker environment
 
 To fix bcrypt for the docker environment (and break it for your host environment), run `dc exec graphql npm rebuild bcrypt --update-binary` (needs the above `dc` shell alias installed).
 
+
+## Add docker container names to your hosts file
+
+This mapping is necessary to allow your browser to directly access the MinIO storage container at `http://storage:9000`. Additionally it allows you to run some code both inside and outside Docker without needing to change config files.
+
+Add the following to your `/etc/hosts`:
+
+```
+0.0.0.0         nginx
+0.0.0.0         redis
+0.0.0.0         elasticsearch
+0.0.0.0         postgres
+0.0.0.0         rabbitmq
+0.0.0.0         api
+0.0.0.0         graphql
+0.0.0.0         off-sample
+0.0.0.0         storage
+```
+
+Note: The IP address `0.0.0.0` seems to have the best success rate for addressing Docker, but in some situations `127.0.0.1` may work better.

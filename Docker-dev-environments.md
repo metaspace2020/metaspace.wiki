@@ -18,6 +18,7 @@ By default Docker opens all container ports to the public, <b>which is a huge se
 
 ### Install Docker
 
+On Ubuntu:
 ```bash
 sudo apt-get install docker-compose git
 sudo snap install docker
@@ -26,9 +27,11 @@ sudo snap install docker
 After installation, log out and log back in to start the Docker daemon. If this step isn't done,
 docker will hang when trying to start containers.
 
-### Docker config file
+If running macOS, Docker's configuration makes a massive difference:
+* If everything is extremely slow, try disabling "Use gRPC FUSE for file sharing"
+* Resources -> Advanced -> CPUs - set to maximum. Docker can share CPUs with macOS so it's not a problem
+* Resources -> Advanced -> Memory - set to at least 4GB for web dev, 16GB if you plan to do a lot of dataset annotation. Docker CANNOT share this memory with macOS, so don't slide it to maximum or it will slow down the rest of your computer
 
-Copy `.env.example` to `.env` and customize it if needed.
 
 ### Development installation
 
@@ -37,7 +40,9 @@ and projects are run from your checked-out code. This makes it much
 easier to make live code changes.
 
 Running `setup-dev-env.sh` will copy the pre-made docker config files into the
-projects in this repository and start the docker containers.
+projects in this repository and start the docker containers. After running this, 
+edit `docker/.env` and customize it. It's a good idea to move `DATA_ROOT` somewhere 
+outside of the git repository directory.
 
 To avoid disruption due to changes in the docker-compose files while updating from git,
 changing branches, etc. it's recommended to make a copy of the `docker-compose.yml`
@@ -82,19 +87,41 @@ exec bash
 * To restart one or more containers: `dcr graphql webapp` (dcr's kill/re-up logic is much faster than dc restart)
 * To follow the logs of all METASPACE containers: `dclogs`
 
-### Import data
-
-```bash
-docker-compose run --rm api /sm-engine/install-dbs.sh
-./fetch-mol-images.sh
-```
-
 ### Configuration
 
 Running `setup-dev-env.sh` should set up individual projects' config files to a working state,
 though some adjustments may be required if container names or credentials have changed.
 The most common causes of runtime errors in new development environments are mismatched
 credentials and incorrect service names.
+
+### Add docker container names to your hosts file
+
+This mapping is necessary to allow your browser to directly access the MinIO storage container at `http://storage:9000`. Additionally it allows you to run some code both inside and outside Docker without needing to change config files.
+
+Add the following to your `/etc/hosts`:
+
+```
+0.0.0.0         nginx
+0.0.0.0         redis
+0.0.0.0         elasticsearch
+0.0.0.0         postgres
+0.0.0.0         rabbitmq
+0.0.0.0         api
+0.0.0.0         graphql
+0.0.0.0         off-sample
+0.0.0.0         storage
+```
+
+Note: The IP address `0.0.0.0` seems to have the best success rate for addressing Docker, but in some situations `127.0.0.1` may work better.
+
+### Import data
+(Skip this section if `setup-dev-env.sh` ran successfully)
+
+* Install Molecular Databases: `docker-compose run --rm api /sm-engine/install-dbs.sh`
+* (Optional) Install molecular images for display on the annotations page `./fetch-mol-images.sh`
+    * It's usually best to skip this step - it's very slow and creates 100,000s of files inside the project directory, which can slow down VSCode/PyCharm.
+    * These images are only used in the Molecules section of the Annotations page. If they're not installed, it will just show harmless "No image" placeholders
+* Install the ML Scoring Model:  `docker-compose run --rm api /sm-engine/install-scoring-model.sh`
 
 ### Accessing METASPACE
 
@@ -106,6 +133,9 @@ Development tools:
 * `localhost:5432` - Postgres server. Can be used with e.g. DataGrip.
     Username: `postgres`, Password: `postgres`, Database: `sm`
 * http://localhost:15672/ - RabbitMQ management interface
+* http://localhost:9000/ - MinIO storage server
+    Access Key: `minioadmin` Secret Key: `minioadmin`
+    Files uploaded to MinIO (datasets, iso images, etc.) are stored on your filesystem in `$DATA_ROOT/s3` (based on the path in `.env`) and it's safe to directly access/delete them
 
 Watching application logs:
 
@@ -140,24 +170,3 @@ The graphql container is based on "alpine" images, which use musl instead of gli
 To fix bcrypt for your host environment (and break it for the docker environment), run `npm rebuild bcrypt --update-binary` in the `/metaspace/graphql` directory
 
 To fix bcrypt for the docker environment (and break it for your host environment), run `dc exec graphql npm rebuild bcrypt --update-binary` (needs the above `dc` shell alias installed).
-
-
-## Add docker container names to your hosts file
-
-This mapping is necessary to allow your browser to directly access the MinIO storage container at `http://storage:9000`. Additionally it allows you to run some code both inside and outside Docker without needing to change config files.
-
-Add the following to your `/etc/hosts`:
-
-```
-0.0.0.0         nginx
-0.0.0.0         redis
-0.0.0.0         elasticsearch
-0.0.0.0         postgres
-0.0.0.0         rabbitmq
-0.0.0.0         api
-0.0.0.0         graphql
-0.0.0.0         off-sample
-0.0.0.0         storage
-```
-
-Note: The IP address `0.0.0.0` seems to have the best success rate for addressing Docker, but in some situations `127.0.0.1` may work better.

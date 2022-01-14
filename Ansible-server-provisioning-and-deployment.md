@@ -21,7 +21,7 @@ git clone -b release https://github.com/metaspace2020/metaspace.git
 
 ```
 cd metaspace/ansible/aws
-git clone https://github.com/intsco/metaspace-ansible-config.git
+git clone https://github.com/metaspace2020/metaspace-ansible-config.git
 mv metaspace-ansible-config env
 ```
 

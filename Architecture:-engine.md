@@ -11,6 +11,8 @@ API is mainly a bridge for sm-graphql to talk with the Python codebase.
 
 * Most simple requests are handled directly (e.g. optical image upload and calculating isotopic peaks for webapp's Diagnostics view)
 * Most complex requests are added to one of the processing queues to be handled by a daemon. Sometimes some pre-processing is done in API. E.g. Dataset creation - API saves the DB record before enqueuing an annotation message.
+* "Update" requests can optionally wait for an ElasticSearch refresh cycle for the Dataset record by passing `async_es_update=True`
+* HTTP requests are processed in parallel due to the "cherrypy" backend, but API is still often slow enough to be a bottleneck. E.g. if you rename a group that contains 500 datasets, GraphQL will send 500 update requests to API and some of them will likely timeout.
 
 # Update Daemon / Update Queue
 
@@ -21,6 +23,8 @@ The Update Daemon performs several functions, all are triggered by Update Queue 
 * **Classify off-sample** images. This downloads images from unclassified annotations, sends them to the off-sample daemon, then writes the results back to the database. 
 
 The Update Daemon runs multiple threads (usually 4), each can process 1 message at a time.
+
+Some 
 
 # (Spark) Annotate Daemon / Annotate Queue / Cluster Auto-Start Daemon
 
@@ -43,5 +47,11 @@ When running in a development docker setup, Cluster Auto-Start isn't used at all
 
 This daemon listens to the Lithops Queue and processes messages one-at-a-time. It is parallelized by running multiple instances of the Daemon, managed via supervisor.
 
-Lithops has historically had crashing/memory leak issues, so this daemon is configured to kill itself after every failed annotation, or after running for 24 hours. Supervisor restarts it after it exits.
+Lithops has historically had resource/memory leak issues, so this daemon is configured to kill itself after every failed annotation, or after running for 24 hours. Supervisor restarts it after it exits.
+
+# Status Update Queue
+
+This queue is for signalling to graphql that a dataset has changed, so that webapp can show notifications and update data needing to refresh. All modules that can modify the dataset (API, Update Daemon, Lithops Daemon, Annotate Daemon) can potentially create messages on this queue.
+
+The GraphQL side is handled in `graphql/src/dataset/controller/Subscription.ts`. Because ElasticSearch updates are async, graphql will wait for ES to finish updating before notifying webapp. It does this by repeatedly querying ElasticSearch until it sees that its ES status matches the status in the message.
 

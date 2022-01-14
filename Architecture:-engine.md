@@ -55,3 +55,8 @@ This queue is for signalling to graphql that a dataset has changed, so that weba
 
 The GraphQL side is handled in `graphql/src/dataset/controller/Subscription.ts`. Because ElasticSearch updates are async, graphql will wait for ES to finish updating before notifying webapp. It does this by repeatedly querying ElasticSearch until it sees that its ES status matches the status in the message.
 
+# Off-Sample Service
+
+Update Daemon sends it batches of base-64-encoded images in a JSON request, and it returns their off-sample classification, e.g. `{"label": "on", "prob": 0.123}` which indicates that the image is classified as **on**-sample and the raw model output was 0.123 (values <0.5 are on-sample, >0.5 are off-sample).
+
+Off-Sample Service does not connect directly to any other database or storage. It just responds to HTTP requests.

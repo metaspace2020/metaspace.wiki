@@ -1,6 +1,6 @@
 ## Component layout
 
-<img src="https://raw.githubusercontent.com/metaspace2020/metaspace/LachlanStuart-docs/docs/System%20Layout.drawio.svg" alt="System layout diagram"></img>
+<img src="https://raw.githubusercontent.com/metaspace2020/metaspace/master/docs/System%20Layout.drawio.svg" alt="System layout diagram"></img>
 
 *(NOTE: This can be edited - grab the raw file from [/docs/System Layout.drawio.svg](https://github.com/metaspace2020/metaspace/blob/master/docs/System%20Layout.drawio.svg) and edit it in https://app.diagrams.net/)*
 

@@ -126,6 +126,39 @@ The "resolver function" (`hasPendingRequest`) accepts up to 4 arguments:
 * `info` - almost never needed. It contains metadata about the whole GraphQL query, including which sub-fields will be resolved from the current resolver's returned object.
 
 
+## Caching and DataLoaders
+
+It's common for GraphQL resolvers within the same query to need access to the same data, but it's not easy to just select the data once and pass it to the functions that need it because resolvers are so isolated. `Context` manages a cache that's specific to the current request to help with these cases, e.g.
+
+```ts
+const getMolecularDbById = async(ctx: Context, dbId: number): Promise<MolecularDB> => {
+  return await ctx.contextCacheGet('getMolecularDbById', [dbId],
+    (dbId: number) =>
+      ctx.entityManager.getCustomRepository(MolecularDbRepository)
+        .findDatabaseById(ctx, db_id)
+  )
+}
+```
+
+This ensures that no matter how many times the outer `getMolecularDbById` is called during the request, the inner `findDatabaseById` function will only be called once per value of `dbId`.
+
+Virtually all data in graphql is dependent on the current user's permissions, so no global caches have been set up.
+
+DataLoaders can combine many independent function calls into a single function call that receives an array of the calls' parameters, allowing optimizations e.g. using a single SQL query to get many rows by ID. [Here's a good explanation.](https://medium.com/the-marcy-lab-school/how-to-use-dataloader-js-9727c527efd0) Use `Context.contextCacheGet` to create a new instance of the DataLoader for each request. e.g.
+
+```ts
+const getDbDatasetById = async(ctx: Context, id: string): Promise<DbDataset | null> => {
+  const dataloader = ctx.contextCacheGet('getDbDatasetByIdDataLoader', [], () => {
+    return new DataLoader(async(datasetIds: string[]): Promise<any[]> => {
+      const results = await ctx.entityManager.query('SELECT...', [datasetIds])
+      const keyedResults = _.keyBy(results, 'id')
+      return datasetIds.map(id => keyedResults[id] || null)
+    })
+  })
+  return await dataloader.load(id)
+}
+```
+
 
 ## Points of interest:
 

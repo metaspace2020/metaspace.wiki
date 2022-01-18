@@ -144,7 +144,7 @@ This ensures that no matter how many times the outer `getMolecularDbById` is cal
 
 Virtually all data in graphql is dependent on the current user's permissions, so no global caches have been set up.
 
-DataLoaders can combine many independent function calls into a single function call that receives an array of the calls' parameters, allowing optimizations e.g. using a single SQL query to get many rows by ID. [Here's a good explanation.](https://medium.com/the-marcy-lab-school/how-to-use-dataloader-js-9727c527efd0) Use `Context.contextCacheGet` to create a new instance of the DataLoader for each request. e.g.
+DataLoaders can combine many independent function calls into a single function call that receives an array of the calls' parameters, allowing optimizations e.g. using a single SQL query to get many rows by ID. [Here's a good explanation.](https://medium.com/the-marcy-lab-school/how-to-use-dataloader-js-9727c527efd0) Use `Context.contextCacheGet` to create a single instance of the DataLoader for each request. e.g.
 
 ```ts
 const getDbDatasetById = async(ctx: Context, id: string): Promise<DbDataset | null> => {

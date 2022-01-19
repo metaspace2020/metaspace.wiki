@@ -73,7 +73,7 @@ Called "sm-graphql" so that it's not confused with GraphQL (the protocol). "SM" 
 
 sm-graphql handles all interaction with the browser (except for serving static content). This is intentional - all authentication/authorization is handled in one place. **Server requests that can be handled entirely in Python should still call through sm-graphql** - this keeps the API surface area small and makes it easier to validate security.
 
-See [[GraphQL Architecture]]
+See [[Architecture: graphql]]
 
 ### engine: sm-api
 
@@ -101,7 +101,7 @@ If the first annotation attempt fails, it will retry. If it fails again, it will
 
 ### PostgreSQL, ElasticSearch, file storage, etc.
 
-See [[Data Architecture]]
+See [[Architecture: data storage]]
 
 ## Other AWS
 

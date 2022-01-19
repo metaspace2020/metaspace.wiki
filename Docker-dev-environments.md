@@ -117,6 +117,8 @@ Note: The IP address `0.0.0.0` seems to have the best success rate for addressin
 ### Import data
 (Skip this section if `setup-dev-env.sh` ran successfully)
 
+* Ensure ElasticSearch index exists: `docker-compose run --rm api /sm-engine/create-es-index.sh`
+* If there were any errors initializing postgres, rerun database initialization: `docker-compose exec postgres sh /docker-entrypoint-initdb.d/create-sm.sh`
 * Install Molecular Databases: `docker-compose run --rm api /sm-engine/install-dbs.sh`
 * (Optional) Install molecular images for display on the annotations page `./fetch-mol-images.sh`
     * It's usually best to skip this step - it's very slow and creates 100,000s of files inside the project directory, which can slow down VSCode/PyCharm.

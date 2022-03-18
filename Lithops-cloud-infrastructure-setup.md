@@ -78,6 +78,7 @@ METASPACE team members can use `eu-de`/Frankfurt for all services.
     ibmcloud plugin install cloud-functions
     ibmcloud plugin install cloud-object-storage
     ibmcloud plugin install vpc-infrastructure
+    ibmcloud plugin install code-engine
     ```
 3. Sign in with `ibmcloud login` and follow the prompts.
 4. Use `ibmcloud target --cf` to select the organization / namespace that your functions are in.
@@ -96,6 +97,22 @@ Activation IDs can be found in the Lithops debug logs.
 * `ibmcloud fn activation list <namespace>` lists recent Function calls in the specified namespace
 * `ibmcloud fn activation logs <activation ID>` views the stdout logs of a specific function call
 * `ibmcloud fn activation poll` monitors running jobs and prints each job's output when the job finishes
+
+### Viewing Code Engine logs via CLI
+
+* `ibmcloud target -g <resource group name>` targeted resource group
+* `ibmcloud ce project select --name <project name> --kubecfg` select code engine project
+
+Note: Unfortunately, for now, Lithops will delete the logs after the Job Run ends. For testing, this can be disabled by commenting out [this line](https://github.com/lithops-cloud/lithops/blame/3a504ebff17e9dadcef6eef50ea054e4d6c3e87e/lithops/serverless/backends/code_engine/code_engine.py#L313). This file is in [this path](/opt/dev/miniconda3/envs/sm38/lib/python3.8/site-packages/lithops/serverless/backends/code_engine/code_engine.py). Do not forget to restart Lithops daemon.
+
+* `ibmcloud ce jobrun list` list of completed Job Runs
+* `ibmcloud ce jobrun logs -j <job run>` log the selected Jub Run
+
+If the Job Run fails, the Config Map is now not removed from the storage. In order to remove them manually, you must:
+
+* `ibmcloud ce configmap list` list of existing Config Maps
+* `ibmcloud ce cm delete --name <name> --force` removes the selected Config Map
+
 
 ### Viewing VM logs
 

@@ -153,7 +153,7 @@ Rebuilding the Elasticsearch index:
 2. Use the email verification link to verify your account (can be found in the graphql logs, or your inbox if the AWS credentials are set up)
 3. Update your user type to `admin` in the `graphql.user` table in the database.
     If you don't have a DB UI set up yet, you can do this instead:
-    `docker-compose exec postgres psql sm postgres -c "UPDATE graphql.user SET role = 'admin' WHERE email = '<your email address>';"`
+    `docker-compose exec postgres psql sm sm -c "UPDATE graphql.user SET role = 'admin' WHERE email = '<your email address>';"`
 
 ### Non-Linux host support
 
